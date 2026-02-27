@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kali Linux Wireless Lab Toolkit</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: Tailwind config for a nicer dark palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "Arial"] },
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased">
+  <!-- Background glow -->
+  <div class="pointer-events-none fixed inset-0">
+    <div class="absolute -top-32 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 h-[380px] w-[380px] rounded-full bg-cyan-500/10 blur-3xl"></div>
+  </div>
+
+  <main class="relative mx-auto max-w-6xl px-6 py-14">
+    <!-- Report Author Banner -->
+    <div class="mb-8 rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 backdrop-blur">
+      <!-- Avatar + Name -->
+      <div class="flex items-center gap-4">
+        <img src="images/me.jpg" alt="Khader M Khudair"
+             class="h-14 w-14 rounded-full object-cover ring-2 ring-emerald-400/50 shadow-lg" />
+        <div>
+          <p class="text-xs uppercase tracking-widest text-slate-500 mb-1">Report prepared by</p>
+          <p class="text-lg font-semibold text-slate-100">Khader M Khudair</p>
+          <p class="text-sm text-emerald-400 font-mono">120191118</p>
+        </div>
+      </div>
+      <!-- UCAS Logo -->
+      <div class="flex items-center gap-3">
+        <img src="images/ucas-simple.png" alt="UCAS Logo"
+             class="h-12 w-auto opacity-90" />
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-12">
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-emerald-200">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span class="text-sm">Kali Linux • Wireless Attack Simulation Toolkit</span>
+      </div>
+
+      <h1 class="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
+        Top tools for <span class="text-emerald-300">Wi-Fi security labs</span>
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-slate-300">
+        A practical shortlist of the most-used Kali Linux tools for wireless recon, capture, rogue AP labs, and password auditing.
+        Use only with explicit permission.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#tools"
+           class="btn-primary inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 font-medium text-slate-950 shadow-lg shadow-emerald-500/20">
+          Explore tools
+        </a>
+        <a href="#workflow"
+           class="btn-secondary inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-5 py-3 font-medium text-slate-100">
+          Typical workflow
+        </a>
+      </div>
+    </header>
+
+    <!-- Tools grid -->
+    <section id="tools" class="mb-14">
+      <div class="mb-5 flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-semibold">Top tools</h2>
+        <p class="text-sm text-slate-400">Click a card to highlight it</p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Card template -->
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/kali-aircrack-ng.png" alt="Aircrack-ng icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Aircrack-ng</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Core</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Monitor mode, capture, injection testing, and WPA handshake workflows.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• airmon-ng / airodump-ng</li>
+            <li>• aireplay-ng / aircrack-ng</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/kismet-web.svg" alt="Kismet icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Kismet</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Recon</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Wireless discovery, logging, IDS-like monitoring, and device tracking.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Great for long scans</li>
+            <li>• Strong exports & logs</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/kali-wireshark.png" alt="Wireshark icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Wireshark</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Analyze</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Deep packet inspection for 802.11 captures and troubleshooting.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• GUI + filters</li>
+            <li>• tshark for CLI</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/generic.png" alt="hcxdumptool icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">hcxdumptool</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Capture</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Captures PMKID and handshakes in modern WPA/WPA2/WPA3 lab scenarios.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Works well with hcxtools</li>
+            <li>• PMKID-based audits</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/generic.png" alt="hcxtools icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">hcxtools</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Convert</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Converts captures into formats usable by password-auditing tools.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• hccapx/22000 workflows</li>
+            <li>• Parsing/cleanup utilities</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/hashcat-icon.png" alt="Hashcat icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Hashcat</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Audit</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            GPU-accelerated password auditing using rules, masks, and wordlists.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Rules + masks</li>
+            <li>• Fast iterations</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/generic.png" alt="hostapd icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">hostapd</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Rogue AP</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Create APs for controlled labs, Evil Twin demos, and auth testing.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Pair with dnsmasq</li>
+            <li>• WPA/WPA2 configs</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/better-cap.webp" alt="bettercap icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">bettercap</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">MITM</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Network-side simulation for lab environments (ARP spoofing, sniffing, etc.).
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Modular caplets</li>
+            <li>• Helpful for demos</li>
+          </ul>
+        </article>
+
+        <article class="tool-card rounded-2xl border border-slate-800 bg-slate-900/40 p-5 backdrop-blur">
+          <div class="mb-3">
+            <img src="images/wifite.png" alt="Wifite icon"
+                 class="h-14 w-14 rounded-xl object-cover shadow-lg" />
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Wifite</h3>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">Auto</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">
+            Automates common Wi-Fi audit flows by orchestrating multiple tools.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-400">
+            <li>• Good for lab demos</li>
+            <li>• Not a replacement for fundamentals</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section id="workflow" class="mb-14">
+      <h2 class="text-2xl font-semibold">Typical lab workflow</h2>
+
+      <div class="mt-5 grid gap-4 lg:grid-cols-3">
+        <div class="step rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <p class="text-sm text-emerald-300">01 • Recon</p>
+          <h3 class="mt-1 text-lg font-semibold">Discover targets</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Scan channels, identify APs/clients, log baseline traffic.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">Tools: Kismet, airodump-ng</p>
+        </div>
+
+        <div class="step rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <p class="text-sm text-emerald-300">02 • Capture</p>
+          <h3 class="mt-1 text-lg font-semibold">Collect auth material</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Capture handshake/PMKID in your permitted lab setup.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">Tools: hcxdumptool, airodump-ng</p>
+        </div>
+
+        <div class="step rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+          <p class="text-sm text-emerald-300">03 • Audit</p>
+          <h3 class="mt-1 text-lg font-semibold">Password testing</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Convert capture formats, run rule/mask audits, document results.
+          </p>
+          <p class="mt-3 text-xs text-slate-400">Tools: hcxtools, Hashcat, Wireshark</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 pt-8 text-sm text-slate-400">
+      <p>
+        This page is for defensive security training and authorized testing only.
+      </p>
+    </footer>
+  </main>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Hero entrance
+    gsap.from("header > *", {
+      opacity: 0,
+      y: 18,
+      duration: 0.7,
+      ease: "power2.out",
+      stagger: 0.08
+    });
+
+    // Cards stagger
+    gsap.from(".tool-card", {
+      opacity: 0,
+      y: 18,
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.06,
+      delay: 0.15
+    });
+
+    // Steps entrance
+    gsap.from(".step", {
+      opacity: 0,
+      y: 16,
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.08,
+      delay: 0.25
+    });
+
+    // Click highlight effect
+    const cards = document.querySelectorAll(".tool-card");
+    cards.forEach(card => {
+      card.style.cursor = "pointer";
+      card.addEventListener("click", () => {
+        cards.forEach(c => c.classList.remove("ring-2","ring-emerald-400/70","border-emerald-400/30"));
+        card.classList.add("ring-2","ring-emerald-400/70","border-emerald-400/30");
+        gsap.fromTo(card, { scale: 0.98 }, { scale: 1, duration: 0.18, ease: "power2.out" });
+      });
+
+      // Hover micro animation
+      card.addEventListener("mouseenter", () => {
+        gsap.to(card, { y: -4, duration: 0.18, ease: "power2.out" });
+      });
+      card.addEventListener("mouseleave", () => {
+        gsap.to(card, { y: 0, duration: 0.18, ease: "power2.out" });
+      });
+    });
+  </script>
+</body>
+</html>
